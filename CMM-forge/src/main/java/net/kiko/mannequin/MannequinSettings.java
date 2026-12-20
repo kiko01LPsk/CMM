@@ -21,6 +21,7 @@ public class MannequinSettings {
     public byte parts = Mannequin.ALL_PARTS;
     public byte model;
     public boolean playerModel;
+    public boolean skinLayers3d;
     /** Gravity off: the mannequin floats where it is. */
     public boolean noGravity;
     /** Where the mannequin stands (blocks). Only applied by the server when moveTo is set (the screen sets it for one packet after a position edit). */
@@ -43,6 +44,7 @@ public class MannequinSettings {
         parts = buf.readByte();
         model = buf.readByte();
         playerModel = buf.readBoolean();
+        skinLayers3d = buf.readBoolean();
         noGravity = buf.readBoolean();
         moveTo = buf.readBoolean();
         x = buf.readDouble();
@@ -64,6 +66,7 @@ public class MannequinSettings {
         buf.writeByte(parts);
         buf.writeByte(model);
         buf.writeBoolean(playerModel);
+        buf.writeBoolean(skinLayers3d);
         buf.writeBoolean(noGravity);
         buf.writeBoolean(moveTo);
         buf.writeDouble(x);
@@ -86,6 +89,7 @@ public class MannequinSettings {
         c.parts = parts;
         c.model = model;
         c.playerModel = playerModel;
+        c.skinLayers3d = skinLayers3d;
         c.noGravity = noGravity;
         c.moveTo = moveTo;
         c.x = x;
@@ -115,6 +119,7 @@ public class MannequinSettings {
         r.parts = s.getPartsMask();
         r.model = (byte) s.getModelType();
         r.playerModel = s.usesPlayerModel();
+        r.skinLayers3d = s.usesSkinLayers3d();
         r.noGravity = s.isNoGravity();
         r.x = s.getX();
         r.y = s.getY();
@@ -151,6 +156,7 @@ public class MannequinSettings {
         s.setPartsMask(parts);
         s.setModelType(model);
         s.setPlayerModel(playerModel);
+        s.setSkinLayers3d(skinLayers3d);
         s.setNoGravity(noGravity);
         if (moveTo && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z)) {
             // at most 32 blocks from where it stands, and inside the world's height

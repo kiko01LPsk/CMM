@@ -90,6 +90,9 @@ public class Mannequin extends ArmorStand {
     private static final EntityDataAccessor<Boolean> DATA_PLAYER_MODEL =
             SynchedEntityData.defineId(Mannequin.class, EntityDataSerializers.BOOLEAN);
 
+    private static final EntityDataAccessor<Boolean> DATA_SKIN_LAYERS_3D =
+            SynchedEntityData.defineId(Mannequin.class, EntityDataSerializers.BOOLEAN);
+
     private static final EntityDataAccessor<String> DATA_CUSTOM_MODEL =
             SynchedEntityData.defineId(Mannequin.class, EntityDataSerializers.STRING);
 
@@ -134,6 +137,7 @@ public class Mannequin extends ArmorStand {
         entityData.define(DATA_MODEL, (byte) 0);
         entityData.define(DATA_CUSTOM_MODEL, "");
         entityData.define(DATA_PLAYER_MODEL, false);
+        entityData.define(DATA_SKIN_LAYERS_3D, false);
     }
 
     @Override
@@ -149,6 +153,7 @@ public class Mannequin extends ArmorStand {
         tag.putString("MannequinSkin", getSkin());
         tag.putString("MannequinCustomModel", getCustomModel());
         tag.putBoolean("MannequinPlayerModel", usesPlayerModel());
+        tag.putBoolean("MannequinSkinLayers3D", usesSkinLayers3d());
     }
 
     @Override
@@ -162,6 +167,7 @@ public class Mannequin extends ArmorStand {
         if (tag.contains("MannequinTiltZ")) setTiltZ(tag.getFloat("MannequinTiltZ"));
         if (tag.contains("MannequinModel")) setModelType(tag.getByte("MannequinModel"));
         if (tag.contains("MannequinPlayerModel")) setPlayerModel(tag.getBoolean("MannequinPlayerModel"));
+        if (tag.contains("MannequinSkinLayers3D")) setSkinLayers3d(tag.getBoolean("MannequinSkinLayers3D"));
         if (tag.contains("MannequinCustomModel")) setCustomModel(tag.getString("MannequinCustomModel"));
         if (tag.contains("MannequinSkin")) setSkin(tag.getString("MannequinSkin"));
         if (tag.contains("Small")) setMannequinSmall(tag.getBoolean("Small"));
@@ -206,6 +212,11 @@ public class Mannequin extends ArmorStand {
     public boolean usesPlayerModel() { return entityData.get(DATA_PLAYER_MODEL); }
 
     public void setPlayerModel(boolean value) { entityData.set(DATA_PLAYER_MODEL, value); }
+
+    /** True: the skin's hat, jacket, sleeves and pants are drawn in 3D (needs the 3D Skin Layers mod on the client). */
+    public boolean usesSkinLayers3d() { return entityData.get(DATA_SKIN_LAYERS_3D); }
+
+    public void setSkinLayers3d(boolean value) { entityData.set(DATA_SKIN_LAYERS_3D, value); }
 
     public boolean hasCustomModel() { return !getCustomModel().isEmpty(); }
 
@@ -325,7 +336,7 @@ public class Mannequin extends ArmorStand {
         CompoundTag kept = new CompoundTag();
         for (String key : new String[]{"Small", "ShowArms", "NoBasePlate", "Pose", "Invisible",
                 "MannequinSlimArms", "MannequinCrouching", "MannequinParts", "MannequinScale",
-                "NoGravity", "MannequinTiltX", "MannequinTiltZ", "MannequinSkin", "MannequinModel", "MannequinCustomModel", "MannequinPlayerModel"}) {
+                "NoGravity", "MannequinTiltX", "MannequinTiltZ", "MannequinSkin", "MannequinModel", "MannequinCustomModel", "MannequinPlayerModel", "MannequinSkinLayers3D"}) {
             if (all.contains(key)) kept.put(key, all.get(key).copy());
         }
         stack.addTagElement("EntityTag", kept);

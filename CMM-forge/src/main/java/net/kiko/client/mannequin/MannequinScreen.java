@@ -244,6 +244,8 @@ public class MannequinScreen extends Screen {
                 y += 22;
                 toggle(x, y, w, "screen.kiko.mannequin.player_model", () -> settings.playerModel, v -> settings.playerModel = v);
                 y += 22;
+                toggle(x, y, w, "screen.kiko.mannequin.skin_layers_3d", () -> settings.skinLayers3d, v -> settings.skinLayers3d = v);
+                y += 22;
                 toggle(x, y, w, "screen.kiko.mannequin.slim_arms", () -> settings.slimArms, v -> settings.slimArms = v);
                 y += 26;
                 part(x, y, half, "screen.kiko.mannequin.hat", PlayerModelPart.HAT);
