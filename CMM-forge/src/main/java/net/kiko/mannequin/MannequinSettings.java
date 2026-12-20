@@ -21,6 +21,11 @@ public class MannequinSettings {
     public byte parts = Mannequin.ALL_PARTS;
     public byte model;
     public boolean playerModel;
+    /** Gravity off: the mannequin floats where it is. */
+    public boolean noGravity;
+    /** Where the mannequin stands (blocks). Only applied by the server when moveTo is set (the screen sets it for one packet after a position edit). */
+    public double x, y, z;
+    public boolean moveTo;
 
     public MannequinSettings() {}
 
@@ -38,6 +43,11 @@ public class MannequinSettings {
         parts = buf.readByte();
         model = buf.readByte();
         playerModel = buf.readBoolean();
+        noGravity = buf.readBoolean();
+        moveTo = buf.readBoolean();
+        x = buf.readDouble();
+        y = buf.readDouble();
+        z = buf.readDouble();
     }
 
     public void write(FriendlyByteBuf buf) {
@@ -54,6 +64,11 @@ public class MannequinSettings {
         buf.writeByte(parts);
         buf.writeByte(model);
         buf.writeBoolean(playerModel);
+        buf.writeBoolean(noGravity);
+        buf.writeBoolean(moveTo);
+        buf.writeDouble(x);
+        buf.writeDouble(y);
+        buf.writeDouble(z);
     }
 
     public MannequinSettings copy() {
@@ -71,6 +86,11 @@ public class MannequinSettings {
         c.parts = parts;
         c.model = model;
         c.playerModel = playerModel;
+        c.noGravity = noGravity;
+        c.moveTo = moveTo;
+        c.x = x;
+        c.y = y;
+        c.z = z;
         return c;
     }
 
@@ -95,6 +115,10 @@ public class MannequinSettings {
         r.parts = s.getPartsMask();
         r.model = (byte) s.getModelType();
         r.playerModel = s.usesPlayerModel();
+        r.noGravity = s.isNoGravity();
+        r.x = s.getX();
+        r.y = s.getY();
+        r.z = s.getZ();
         return r;
     }
 
@@ -127,5 +151,15 @@ public class MannequinSettings {
         s.setPartsMask(parts);
         s.setModelType(model);
         s.setPlayerModel(playerModel);
+        s.setNoGravity(noGravity);
+        if (moveTo && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z)) {
+            // at most 32 blocks from where it stands, and inside the world's height
+            double nx = Mth.clamp(x, s.getX() - 32.0D, s.getX() + 32.0D);
+            double ny = Mth.clamp(y, s.getY() - 32.0D, s.getY() + 32.0D);
+            double nz = Mth.clamp(z, s.getZ() - 32.0D, s.getZ() + 32.0D);
+            ny = Mth.clamp(ny, s.level().getMinBuildHeight() - 8.0D, s.level().getMaxBuildHeight() + 8.0D);
+            s.setPos(nx, ny, nz);
+            s.setDeltaMovement(0.0D, 0.0D, 0.0D);
+        }
     }
 }

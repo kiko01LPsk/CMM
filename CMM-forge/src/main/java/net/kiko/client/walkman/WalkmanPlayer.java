@@ -37,7 +37,7 @@ public final class WalkmanPlayer {
     public static final net.minecraft.client.KeyMapping OPEN = new net.minecraft.client.KeyMapping("key.kiko.walkman_open",
             com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue(), net.kiko.client.PoseBindings.CATEGORY);
 
-    /** How far (in blocks) other players can hear your walkman when its speaker is on. */
+    /** How far (in blocks) other players can hear your walkman when you have no headphones on. */
     public static final double SPEAKER_RANGE = 16.0D;
     private static final int MAX_OTHERS = 4;
 
@@ -64,15 +64,15 @@ public final class WalkmanPlayer {
         float master = mc.options.getSoundSourceVolume(SoundSource.MASTER) * mc.options.getSoundSourceVolume(SoundSource.RECORDS);
         java.util.Set<java.util.UUID> active = new java.util.HashSet<>();
 
-        // your own walkman: in your headphones
+        // your own walkman
         update(mc, me, me, true, master, active);
 
-        // other people's walkmans with the speaker on: the closest few
+        // other people's walkmans when they have no headphones on: the closest few
         java.util.List<Player> others = new java.util.ArrayList<>();
         for (Player p : mc.level.players()) {
             if (p == me || p.distanceTo(me) > SPEAKER_RANGE) continue;
             ItemStack w = find(p);
-            if (!w.isEmpty() && WalkmanItem.isSpeaker(w)) others.add(p);
+            if (!w.isEmpty() && !net.kiko.item.HeadphonesItem.worn(p)) others.add(p); // no headphones: it plays like a speaker
         }
         others.sort(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(me)));
         for (int i = 0; i < Math.min(MAX_OTHERS, others.size()); i++) update(mc, me, others.get(i), false, master, active);

@@ -1,0 +1,6 @@
+Credits for the things added in update 71 (none of these packs state a licence; credit only):
+- Lighter: "Modern Lighter" resource pack by Remonisen
+- Koste (broom): "The Broom" resource pack by JohnyMelaboO
+- Stopwatch faces: "Analogue Watch Clock" resource pack (1.21.4, v1.3.0)
+- Wrench, Sky Hook, Cassette Player, plasmid bottles, Med Injector: Violet (@LocalViolet), see bioshock_credits.txt
+- Radio model: an old Minecraft radio model in .glb format supplied by the mod author

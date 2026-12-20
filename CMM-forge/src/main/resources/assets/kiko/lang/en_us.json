@@ -506,5 +506,16 @@
   "screen.kiko.walkman.speaker_on": "Speaker: on",
   "screen.kiko.walkman.speaker_off": "Speaker: off",
   "screen.kiko.walkman.volume": "Volume: %s%%",
-  "key.kiko.walkman_open": "Open walkman"
+  "key.kiko.walkman_open": "Open walkman",
+  "screen.kiko.mannequin.tab.place": "Place",
+  "screen.kiko.mannequin.gravity": "Gravity",
+  "screen.kiko.mannequin.slim_arms": "Slim arms",
+  "screen.kiko.mannequin.step": "Step",
+  "screen.kiko.mannequin.center_block": "Center on block",
+  "painting.kiko.atlantida_1.title": "Atlantída painting",
+  "painting.kiko.atlantida_1.author": "Atlantída",
+  "painting.kiko.atlantida_2.title": "Atlantída painting",
+  "painting.kiko.atlantida_2.author": "Atlantída",
+  "painting.kiko.atlantida_3.title": "Atlantída painting",
+  "painting.kiko.atlantida_3.author": "Atlantída"
 }

@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "kiko:block/radio",
+   "y": 0
+  },
+  "facing=west": {
+   "model": "kiko:block/radio",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "kiko:block/radio",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "kiko:block/radio",
+   "y": 270
+  }
+ }
+}

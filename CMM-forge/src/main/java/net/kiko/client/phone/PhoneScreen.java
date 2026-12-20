@@ -9,13 +9,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 
 /**
- * The phone screen. Opening it raises the arm (browsing); the buttons play the other phone animations:
+ * The phone screen. Opening it does no pose; the buttons play the other phone animations:
  * call, speaker and selfie. Closing keeps call / speaker / selfie going, "Put phone down" ends them.
  */
 public class PhoneScreen extends Screen {
 
     private final InteractionHand hand;
-    private PoseKind pose = PoseKind.PHONE_BROWSE;
+    private PoseKind pose = PoseKind.NONE;
 
     public PhoneScreen(InteractionHand hand) {
         super(Component.translatable("screen.kiko.phone.title"));
@@ -24,7 +24,6 @@ public class PhoneScreen extends Screen {
 
     @Override
     protected void init() {
-        PhoneClient.setPose(hand, pose);
         int cx = width / 2;
         int top = height / 2 - 52;
         addRenderableWidget(Button.builder(Component.translatable("screen.kiko.phone.browse"), b -> choose(PoseKind.PHONE_BROWSE))

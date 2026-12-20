@@ -32,12 +32,12 @@ import java.util.function.DoubleSupplier;
  */
 public class MannequinScreen extends Screen {
 
-    private enum Tab { POSE, POSES, BODY, STYLE, SKIN }
+    private enum Tab { POSE, POSES, BODY, PLACE, STYLE, SKIN }
 
     private static final String[] PART_KEYS =
             {"head", "body", "left_arm", "right_arm", "left_leg", "right_leg"};
     private static final String[] AXES = {"X", "Y", "Z"};
-    private static final int PANEL_WIDTH = 200;
+    private static final int PANEL_WIDTH = 240;
 
     private final Mannequin mannequin;
     private final MannequinSettings settings;
@@ -64,6 +64,36 @@ public class MannequinScreen extends Screen {
         return false;
     }
 
+    private static final double[] STEPS = {0.01D, 0.05D, 0.1D, 0.5D, 1.0D};
+    private int step = 2;
+    /** Ticks to wait after sending a move before showing the mannequin's real position again. */
+    private int moveCooldown;
+    private final EditBox[] posBoxes = new EditBox[3];
+
+    private double getAxis(int a) { return a == 0 ? settings.x : a == 1 ? settings.y : settings.z; }
+
+    private void setAxis(int a, double v) {
+        if (a == 0) settings.x = v; else if (a == 1) settings.y = v; else settings.z = v;
+    }
+
+    private static String fmtPos(double v) {
+        return String.format(java.util.Locale.ROOT, "%.3f", v);
+    }
+
+    private void nudge(int a, double by) {
+        setAxis(a, getAxis(a) + by);
+        sendMove();
+        if (posBoxes[a] != null) posBoxes[a].setValue(fmtPos(getAxis(a)));
+    }
+
+    /** Sends the settings with "move to these coordinates" set for this one packet only. */
+    private void sendMove() {
+        moveCooldown = 10;
+        settings.moveTo = true;
+        send();
+        settings.moveTo = false;
+    }
+
     private void send() {
         ModNetwork.CHANNEL.sendToServer(new MannequinEditC2SPacket(mannequin.getId(), settings.copy()));
     }
@@ -72,12 +102,13 @@ public class MannequinScreen extends Screen {
     protected void init() {
         int x = 10;
         int w = PANEL_WIDTH - 20;
-        int tabW = (w - 8) / 5;
+        int tabW = (w - 10) / 6;
         addTab(Tab.POSE, "screen.kiko.mannequin.tab.pose", x, 22, tabW);
         addTab(Tab.POSES, "screen.kiko.mannequin.tab.poses", x + (tabW + 2), 22, tabW);
         addTab(Tab.BODY, "screen.kiko.mannequin.tab.body", x + 2 * (tabW + 2), 22, tabW);
-        addTab(Tab.STYLE, "screen.kiko.mannequin.tab.style", x + 3 * (tabW + 2), 22, tabW);
-        addTab(Tab.SKIN, "screen.kiko.mannequin.tab.skin", x + 4 * (tabW + 2), 22, tabW);
+        addTab(Tab.PLACE, "screen.kiko.mannequin.tab.place", x + 3 * (tabW + 2), 22, tabW);
+        addTab(Tab.STYLE, "screen.kiko.mannequin.tab.style", x + 4 * (tabW + 2), 22, tabW);
+        addTab(Tab.SKIN, "screen.kiko.mannequin.tab.skin", x + 5 * (tabW + 2), 22, tabW);
         hintY = 172;
 
         int y = 48;
@@ -168,6 +199,39 @@ public class MannequinScreen extends Screen {
                     rebuildWidgets();
                 }).bounds(x, y, w, 20).build());
             }
+            case PLACE -> {
+                // gravity on/off, and the coordinates (type a value, or step with - and +)
+                toggle(x, y, w, "screen.kiko.mannequin.gravity", () -> !settings.noGravity, v -> settings.noGravity = !v);
+                y += 26;
+                String[] names = {"X", "Y", "Z"};
+                for (int axis = 0; axis < 3; axis++) {
+                    final int a = axis;
+                    addRenderableWidget(Button.builder(Component.literal("-"), b -> nudge(a, -STEPS[step])).bounds(x, y, 20, 20).build());
+                    EditBox box = new EditBox(font, x + 22, y, w - 44, 20, Component.literal(names[axis]));
+                    box.setMaxLength(20);
+                    box.setValue(fmtPos(getAxis(a)));
+                    box.setResponder(v -> {
+                        if (!box.isFocused()) return;
+                        try { setAxis(a, Double.parseDouble(v.trim().replace(',', '.'))); sendMove(); } catch (NumberFormatException ignored) {}
+                    });
+                    addRenderableWidget(box);
+                    posBoxes[axis] = box;
+                    addRenderableWidget(Button.builder(Component.literal("+"), b -> nudge(a, STEPS[step])).bounds(x + w - 20, y, 20, 20).build());
+                    y += 22;
+                }
+                y += 4;
+                addRenderableWidget(Button.builder(Component.translatable("screen.kiko.mannequin.step").append(": " + STEPS[step]), b -> {
+                    step = (step + 1) % STEPS.length;
+                    rebuildWidgets();
+                }).bounds(x, y, w, 20).build());
+                y += 22;
+                addRenderableWidget(Button.builder(Component.translatable("screen.kiko.mannequin.center_block"), b -> {
+                    settings.x = Math.floor(settings.x) + 0.5D;
+                    settings.z = Math.floor(settings.z) + 0.5D;
+                    sendMove();
+                    rebuildWidgets();
+                }).bounds(x, y, w, 20).build());
+            }
             case STYLE -> {
                 int half = (w - 2) / 2;
                 toggle(x, y, w, "screen.kiko.mannequin.arms", () -> settings.showArms, v -> settings.showArms = v);
@@ -179,6 +243,8 @@ public class MannequinScreen extends Screen {
                 toggle(x, y, w, "screen.kiko.mannequin.crouching", () -> settings.crouching, v -> settings.crouching = v);
                 y += 22;
                 toggle(x, y, w, "screen.kiko.mannequin.player_model", () -> settings.playerModel, v -> settings.playerModel = v);
+                y += 22;
+                toggle(x, y, w, "screen.kiko.mannequin.slim_arms", () -> settings.slimArms, v -> settings.slimArms = v);
                 y += 26;
                 part(x, y, half, "screen.kiko.mannequin.hat", PlayerModelPart.HAT);
                 part(x + half + 2, y, half, "screen.kiko.mannequin.jacket", PlayerModelPart.JACKET);
@@ -384,6 +450,16 @@ public class MannequinScreen extends Screen {
     public void tick() {
         super.tick();
         if (mannequin.isRemoved()) onClose();
+        if (moveCooldown > 0) moveCooldown--;
+        else if (tab == Tab.PLACE) {
+            // show where it really is (it falls when gravity is on), except in the box being typed in
+            settings.x = mannequin.getX();
+            settings.y = mannequin.getY();
+            settings.z = mannequin.getZ();
+            for (int i = 0; i < 3; i++) {
+                if (posBoxes[i] != null && !posBoxes[i].isFocused()) posBoxes[i].setValue(fmtPos(getAxis(i)));
+            }
+        }
     }
 
     @Override

@@ -325,7 +325,7 @@ public class Mannequin extends ArmorStand {
         CompoundTag kept = new CompoundTag();
         for (String key : new String[]{"Small", "ShowArms", "NoBasePlate", "Pose", "Invisible",
                 "MannequinSlimArms", "MannequinCrouching", "MannequinParts", "MannequinScale",
-                "MannequinTiltX", "MannequinTiltZ", "MannequinSkin", "MannequinModel", "MannequinCustomModel", "MannequinPlayerModel"}) {
+                "NoGravity", "MannequinTiltX", "MannequinTiltZ", "MannequinSkin", "MannequinModel", "MannequinCustomModel", "MannequinPlayerModel"}) {
             if (all.contains(key)) kept.put(key, all.get(key).copy());
         }
         stack.addTagElement("EntityTag", kept);

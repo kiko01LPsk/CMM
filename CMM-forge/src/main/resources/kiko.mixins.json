@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.kiko.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AccentsColorFixMixin"
+  ]
+}
