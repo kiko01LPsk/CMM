@@ -5,8 +5,8 @@
   64
  ],
  "textures": {
-  "0": "kiko:item/bio_plasmid_bottle",
-  "particle": "kiko:item/bio_plasmid_bottle"
+  "0": "kiko:item/invent3d_kulovy_blesk",
+  "particle": "kiko:item/invent3d_kulovy_blesk"
  },
  "elements": [
   {
@@ -96,8 +96,7 @@
       3,
       3
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     },
     "east": {
      "uv": [
@@ -106,8 +105,7 @@
       1.5,
       3
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     },
     "south": {
      "uv": [
@@ -116,8 +114,7 @@
       6,
       3
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     },
     "west": {
      "uv": [
@@ -126,8 +123,7 @@
       4.5,
       3
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     },
     "up": {
      "uv": [
@@ -136,8 +132,7 @@
       1.5,
       0
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     },
     "down": {
      "uv": [
@@ -146,8 +141,7 @@
       3,
       1.5
      ],
-     "texture": "#0",
-     "tintindex": 0
+     "texture": "#0"
     }
    }
   },

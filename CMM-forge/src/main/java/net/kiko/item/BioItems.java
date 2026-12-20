@@ -53,10 +53,10 @@ public final class BioItems {
             add(helper, "bio_wrench", "Wrench", 1, null);
             add(helper, "bio_sky_hook", "Sky Hook", 1, null);
             add(helper, "bio_cassette_player", "Cassette Player", 1, null);
-            add(helper, "invent3d_kulovy_blesk", "3D Invent - Kulovy blesk", 16, 0x5A6C81);   // slowness colour
-            add(helper, "invent3d_portal", "3D Invent - portal", 16, 0x932423);                // strength colour
-            add(helper, "invent3d_zastaveni_casu", "3D Invent - Zastavení času", 16, 0x1F1FA1); // night vision colour
-            add(helper, "bio_med_injector", "Med Injector", 16, 0xF82423);                   // healing colour
+            add(helper, "invent3d_kulovy_blesk", "3D Invent - Kulovy blesk", 16, null);   // slowness colour
+            add(helper, "invent3d_portal", "3D Invent - portal", 16, null);                // strength colour
+            add(helper, "invent3d_zastaveni_casu", "3D Invent - Zastavení času", 16, null); // night vision colour
+            add(helper, "bio_med_injector", "Med Injector", 16, null);                   // healing colour
         });
     }
 
