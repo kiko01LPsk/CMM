@@ -12,6 +12,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -64,6 +65,20 @@ public final class SitLayClient {
             } else if (p.getForcedPose() == Pose.SLEEPING) {
                 p.setForcedPose(null);
             }
+        }
+
+        /**
+         * A lying player is drawn with the head end towards where they look, so the mouse picks the direction.
+         * The renderer turns a lying body by its body yaw; we add the difference to the wanted angle
+         * (90 - view yaw: the sleeping pose is drawn rotated by 90 minus the direction its head points to).
+         */
+        @SubscribeEvent
+        public static void onRenderLiving(RenderLivingEvent.Pre<?, ?> event) {
+            if (!(event.getEntity() instanceof Player p) || !SitLay.LAYING.contains(p.getUUID())) return;
+            float pt = event.getPartialTick();
+            float actual = net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot);
+            float wanted = 90.0F - net.minecraft.util.Mth.rotLerp(pt, p.yRotO, p.getYRot());
+            event.getPoseStack().mulPose(com.mojang.math.Axis.YP.rotationDegrees(wanted - actual));
         }
 
         /** While you lie down you cannot walk; any movement key or jump gets you up. */

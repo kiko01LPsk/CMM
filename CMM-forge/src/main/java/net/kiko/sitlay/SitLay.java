@@ -136,16 +136,12 @@ public final class SitLay {
             }
         }
 
-        /** Someone lying down is turned the way they look, so you can pick the direction with the mouse (both sides, every player). */
+        /** A lying player keeps the head straight with the body (the turning of the body is done when drawing, see SitLayClient). */
         @SubscribeEvent
-        public static void onLyingTurn(TickEvent.PlayerTickEvent event) {
+        public static void onLyingHead(TickEvent.PlayerTickEvent event) {
             if (event.phase != TickEvent.Phase.END) return;
             Player p = event.player;
-            if (!LAYING.contains(p.getUUID())) return;
-            // a lying player is drawn turned by its body yaw: head end towards where they look
-            float body = 90.0F - p.getYRot();
-            p.yBodyRot = body;
-            p.yHeadRot = body;
+            if (LAYING.contains(p.getUUID())) p.yHeadRot = p.yBodyRot;
         }
 
         @SubscribeEvent
