@@ -81,8 +81,10 @@ public final class SitLay {
             if (laying) setLaying(player, false);
             if (!player.onGround() || player.isPassenger() || player.isInWater() || player.isSpectator()) return;
             SeatEntity seat = new SeatEntity(SEAT, player.level());
-            // the rider hangs 0.35 under the seat, so lift the seat a little above the floor
-            seat.setPos(player.getX(), player.getY() + 0.25D, player.getZ());
+            // The rider hangs 0.35 under the seat, and a sitting player model has its thighs about 0.625 above its feet,
+            // so the seat sits 0.275 under the floor the player stands on: the player then sits right on it (stairs, slabs ...).
+            seat.standY = player.getY();
+            seat.setPos(player.getX(), player.getY() - 0.275D, player.getZ());
             seat.setYRot(player.getYRot());
             player.level().addFreshEntity(seat);
             player.startRiding(seat, true);
@@ -132,6 +134,18 @@ public final class SitLay {
                 if (player.isPassenger() || player.isInWater() || player.isDeadOrDying() || !player.isAlive()) setLaying(player, false);
                 else if (player.getForcedPose() != Pose.SLEEPING) player.setForcedPose(Pose.SLEEPING);
             }
+        }
+
+        /** Someone lying down is turned the way they look, so you can pick the direction with the mouse (both sides, every player). */
+        @SubscribeEvent
+        public static void onLyingTurn(TickEvent.PlayerTickEvent event) {
+            if (event.phase != TickEvent.Phase.END) return;
+            Player p = event.player;
+            if (!LAYING.contains(p.getUUID())) return;
+            // a lying player is drawn turned by its body yaw: head end towards where they look
+            float body = 90.0F - p.getYRot();
+            p.yBodyRot = body;
+            p.yHeadRot = body;
         }
 
         @SubscribeEvent

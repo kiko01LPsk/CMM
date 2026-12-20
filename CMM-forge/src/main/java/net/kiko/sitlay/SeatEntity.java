@@ -12,6 +12,9 @@ import net.minecraftforge.network.NetworkHooks;
 /** An invisible seat: a player who sits down rides it, so everyone sees them sitting. It disappears when nobody sits on it. */
 public class SeatEntity extends Entity {
 
+    /** Where the player stood when sitting down (the seat itself is a little below the floor, see SitLay). */
+    public double standY = Double.NaN;
+
     public SeatEntity(EntityType<?> type, Level level) {
         super(type, level);
         this.noPhysics = true;
@@ -48,7 +51,7 @@ public class SeatEntity extends Entity {
 
     @Override
     public Vec3 getDismountLocationForPassenger(net.minecraft.world.entity.LivingEntity passenger) {
-        return new Vec3(getX(), getY() + 0.2D, getZ());
+        return new Vec3(getX(), Double.isNaN(standY) ? getY() + 0.3D : standY, getZ());
     }
 
     @Override
