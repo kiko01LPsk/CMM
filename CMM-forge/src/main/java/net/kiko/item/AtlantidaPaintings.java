@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Three "Atlantída painting" paintings (1x1, 1x2 and 2x2 blocks) with their painting items.
+ * Four "Atlantída painting" paintings (1x1, 1x2 and 2x2 blocks) with their painting items.
  * They register themselves (so ModPaintings / ModItems need no change) and show up in the CMM tab.
  * Textures: assets/kiko/textures/painting/atlantida_N.png, item icons: textures/item/painting_atlantida_N.png.
  */
@@ -35,9 +35,10 @@ public final class AtlantidaPaintings {
             helper.register(new ResourceLocation(KikoMod.MOD_ID, "atlantida_1"), new PaintingVariant(16, 16)); // 1 x 1
             helper.register(new ResourceLocation(KikoMod.MOD_ID, "atlantida_2"), new PaintingVariant(16, 32)); // 1 x 2
             helper.register(new ResourceLocation(KikoMod.MOD_ID, "atlantida_3"), new PaintingVariant(32, 32)); // 2 x 2
+            helper.register(new ResourceLocation(KikoMod.MOD_ID, "atlantida_4"), new PaintingVariant(16, 16)); // 1 x 1
         });
         event.register(ForgeRegistries.Keys.ITEMS, helper -> {
-            for (int i = 1; i <= 3; i++) {
+            for (int i = 1; i <= 4; i++) {
                 ResourceLocation variant = new ResourceLocation(KikoMod.MOD_ID, "atlantida_" + i);
                 Item item = new KikoPaintingItem(variant, new Item.Properties()) {
                     @Override
