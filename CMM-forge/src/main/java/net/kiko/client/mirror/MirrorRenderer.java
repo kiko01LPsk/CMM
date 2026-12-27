@@ -172,7 +172,9 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             RenderSystem.depthMask(true);
             RenderSystem.depthFunc(GL11.GL_ALWAYS);
             GL11.glDepthRange(1.0D, 1.0D);
-            for (Piece p : pieces) quad(p.m, p.x1, p.y1, p.x2, p.y2, z);
+            if (!blocks) RenderSystem.colorMask(true, true, true, true); // no room: the background of the glass is plain silver
+            for (Piece p : pieces) quad(p.m, p.x1, p.y1, p.x2, p.y2, z, 190, 200, 212);
+            RenderSystem.colorMask(false, false, false, false);
             GL11.glDepthRange(0.0D, 1.0D);
             RenderSystem.depthFunc(GL11.GL_LEQUAL);
             RenderSystem.colorMask(true, true, true, true);
@@ -222,13 +224,17 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     }
 
     private static void quad(Matrix4f m, float x1, float y1, float x2, float y2, float z) {
+        quad(m, x1, y1, x2, y2, z, 0, 0, 0);
+    }
+
+    private static void quad(Matrix4f m, float x1, float y1, float x2, float y2, float z, int r, int g, int b) {
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder bb = Tesselator.getInstance().getBuilder();
         bb.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        bb.vertex(m, x1, y1, z).color(0, 0, 0, 255).endVertex();
-        bb.vertex(m, x2, y1, z).color(0, 0, 0, 255).endVertex();
-        bb.vertex(m, x2, y2, z).color(0, 0, 0, 255).endVertex();
-        bb.vertex(m, x1, y2, z).color(0, 0, 0, 255).endVertex();
+        bb.vertex(m, x1, y1, z).color(r, g, b, 255).endVertex();
+        bb.vertex(m, x2, y1, z).color(r, g, b, 255).endVertex();
+        bb.vertex(m, x2, y2, z).color(r, g, b, 255).endVertex();
+        bb.vertex(m, x1, y2, z).color(r, g, b, 255).endVertex();
         BufferUploader.drawWithShader(bb.end());
     }
 
