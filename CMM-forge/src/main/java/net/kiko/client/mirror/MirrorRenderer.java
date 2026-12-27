@@ -29,10 +29,6 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -59,8 +55,15 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     private static boolean stencilTried;
     private static boolean stencilOk;
     private static boolean broken;
-    private static long frame;
-    private static final Map<Long, Long> CLAIMED = new HashMap<>();
+    /** group -> {partial tick, time} of the frame that already drew it */
+    private static final Map<Long, double[]> CLAIMED = new HashMap<>();
+    private static final java.util.Set<String> SAID = new java.util.HashSet<>();
+    private static int errors;
+    private static boolean blocksBroken;
+
+    private static void say(String what) {
+        if (SAID.add(what)) KikoMod.LOGGER.info("[kiko] mirror: {}", what);
+    }
     private static Map<RenderType, BufferBuilder> blockBuffers;
 
     public MirrorRenderer(BlockEntityRendererProvider.Context ctx) {}
@@ -82,23 +85,13 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         return stencilOk;
     }
 
-    @Mod.EventBusSubscriber(modid = KikoMod.MOD_ID, value = Dist.CLIENT)
-    public static final class Ticker {
-        @SubscribeEvent
-        public static void onRender(TickEvent.RenderTickEvent event) {
-            if (event.phase == TickEvent.Phase.START) {
-                frame++;
-                if (CLAIMED.size() > 256) CLAIMED.clear();
-            }
-        }
-    }
-
     /** One mirror block of a group: where it is on the screen. */
     private record Piece(Matrix4f m, float x1, float y1, float x2, float y2) {}
 
     @Override
     public void render(MirrorBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (broken) return;
+        say("renderer active");
         var state = be.getBlockState();
         if (!(state.getBlock() instanceof MirrorBlock)) return;
         if (!be.showRoom() && !be.showPlayers() && !be.showOthers()) return;
@@ -117,9 +110,11 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         List<BlockPos> group = MirrorBlock.group(mc.level, bp);
         long key = Long.MAX_VALUE;
         for (BlockPos g : group) key = Math.min(key, g.asLong());
-        Long last = CLAIMED.get(key);
-        if (last != null && last == frame) return;
-        CLAIMED.put(key, frame);
+        double now = System.nanoTime() / 1.0E6D;
+        double[] last = CLAIMED.get(key);
+        if (last != null && last[0] == partialTick && now - last[1] < 4.0D) return; // another block of this group already drew it in this frame
+        if (CLAIMED.size() > 256) CLAIMED.clear();
+        CLAIMED.put(key, new double[]{partialTick, now});
 
         // every block of the group: its place on the screen and the part of it that is glass (no frame where it is joined)
         Direction right = MirrorBlock.rightOf(facing);
@@ -152,7 +147,8 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         }
         boolean blocks = be.showRoom();
         if (!blocks && targets.isEmpty()) return;
-        if (!stencil()) return;
+        if (!stencil()) { say("no stencil buffer"); return; }
+        say("drawing a reflection (blocks " + blocks + ", creatures " + targets.size() + ", mirrors " + pieces.size() + ")");
 
         float z = 1.0F / 16.0F;
         try {
@@ -182,7 +178,15 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             RenderSystem.colorMask(true, true, true, true);
             // 3) the reflection, only inside the marked area
             GL11.glFrontFace(GL11.GL_CW); // flipped models have their triangles the other way round
-            if (blocks) drawBlocks(mc, pose, facing, p0, n, bp, group);
+            if (blocks && !blocksBroken) {
+                try {
+                    drawBlocks(mc, pose, facing, p0, n, bp, group);
+                } catch (Throwable t) {
+                    blocksBroken = true;
+                    KikoMod.LOGGER.warn("[kiko] mirror: drawing blocks failed, only creatures will be reflected", t);
+                    GL11.glFrontFace(GL11.GL_CW);
+                }
+            }
             if (!targets.isEmpty()) drawCreatures(mc, pose, targets, p0, n, bp, partialTick);
             GL11.glFrontFace(GL11.GL_CCW);
             // 4) put the glass's own depth back, so shader packs (which shade from the depth buffer) still see a solid mirror
@@ -192,8 +196,8 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             RenderSystem.depthFunc(GL11.GL_ALWAYS);
             for (Piece p : pieces) quad(p.m, p.x1, p.y1, p.x2, p.y2, z);
         } catch (Throwable t) {
-            broken = true;
-            KikoMod.LOGGER.warn("[kiko] mirror reflections switched off after an error", t);
+            if (++errors >= 5) broken = true;
+            KikoMod.LOGGER.warn("[kiko] mirror: reflection failed (" + errors + ")", t);
         } finally {
             GL11.glDepthRange(0.0D, 1.0D);
             GL11.glFrontFace(GL11.GL_CCW);

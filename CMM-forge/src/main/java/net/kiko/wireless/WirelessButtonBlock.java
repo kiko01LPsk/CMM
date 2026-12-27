@@ -52,7 +52,7 @@ public class WirelessButtonBlock extends Block implements EntityBlock {
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         Direction f = state.getValue(FACING);
         boolean sideways = f.getAxis() == Direction.Axis.Y && state.getValue(ROT).getAxis() == Direction.Axis.X;
-        return sideways ? WirelessShapes.of(f, 5.0, 3.0, 3.5) : WirelessShapes.of(f, 3.0, 5.0, 3.5);
+        return sideways ? WirelessShapes.of(f, 3.5, 2.0, 3.0) : WirelessShapes.of(f, 2.0, 3.5, 3.0);
     }
 
     @Override

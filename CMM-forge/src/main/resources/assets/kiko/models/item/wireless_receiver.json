@@ -1,1 +1,89 @@
-{"parent": "kiko:block/wireless_receiver_off"}
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "kiko:block/wireless_receiver_top",
+  "side": "kiko:block/wireless_receiver_off",
+  "top": "kiko:block/wireless_receiver_top"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    7.25,
+    6.5
+   ],
+   "to": [
+    9.5,
+    8.75,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#side"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  "ground": {
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  "fixed": {
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  "thirdperson_righthand": {
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  },
+  "firstperson_righthand": {
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  }
+ }
+}

@@ -35,7 +35,7 @@ public final class Plans {
     static {
         add(new Def("pivnica", "Pivnica", 1427, 1102, 1));
         add(new Def("pracovna", "Pracovňa", 1426, 1103, 1));
-        add(new Def("zaznam", "Záznam", 1715, 917, 2));
+        add(new Def("zaznam", "Záznam", 1108, 632, 2));
         add(new Def("mawhenna_symbol", "Mawhenna symbol", 512, 512, 2));
         add(new Def("mawhenna_symbol_small", "Mawhenna symbol (small)", 256, 256, 1));
         add(new Def("mawhenna_logo", "Mawhenna logo", 512, 512, 2));

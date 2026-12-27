@@ -48,7 +48,7 @@ public class WirelessReceiverBlock extends Block implements EntityBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return WirelessShapes.of(state.getValue(FACING), 2.0, 2.0, 4.5);
+        return WirelessShapes.of(state.getValue(FACING), 1.5, 1.5, 1.5);
     }
 
     @Override
