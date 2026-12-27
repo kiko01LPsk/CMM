@@ -1,0 +1,101 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "kiko:block/speaker_side",
+  "side": "kiko:block/speaker_side",
+  "top": "kiko:block/speaker_top",
+  "front": "kiko:block/speaker_front"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    7,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#front"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": 1.6
+  },
+  "ground": {
+   "scale": 1.0
+  },
+  "fixed": {
+   "scale": 1.5
+  },
+  "thirdperson_righthand": {
+   "scale": 0.8
+  },
+  "firstperson_righthand": {
+   "scale": 0.8
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=south,shape=0,wall=true": {
+   "model": "kiko:block/photo_frame_wall_portrait"
+  },
+  "facing=south,shape=0,wall=false": {
+   "model": "kiko:block/photo_frame_table_portrait"
+  },
+  "facing=south,shape=1,wall=true": {
+   "model": "kiko:block/photo_frame_wall_landscape"
+  },
+  "facing=south,shape=1,wall=false": {
+   "model": "kiko:block/photo_frame_table_landscape"
+  },
+  "facing=south,shape=2,wall=true": {
+   "model": "kiko:block/photo_frame_wall_square"
+  },
+  "facing=south,shape=2,wall=false": {
+   "model": "kiko:block/photo_frame_table_square"
+  },
+  "facing=west,shape=0,wall=true": {
+   "model": "kiko:block/photo_frame_wall_portrait",
+   "y": 90
+  },
+  "facing=west,shape=0,wall=false": {
+   "model": "kiko:block/photo_frame_table_portrait",
+   "y": 90
+  },
+  "facing=west,shape=1,wall=true": {
+   "model": "kiko:block/photo_frame_wall_landscape",
+   "y": 90
+  },
+  "facing=west,shape=1,wall=false": {
+   "model": "kiko:block/photo_frame_table_landscape",
+   "y": 90
+  },
+  "facing=west,shape=2,wall=true": {
+   "model": "kiko:block/photo_frame_wall_square",
+   "y": 90
+  },
+  "facing=west,shape=2,wall=false": {
+   "model": "kiko:block/photo_frame_table_square",
+   "y": 90
+  },
+  "facing=north,shape=0,wall=true": {
+   "model": "kiko:block/photo_frame_wall_portrait",
+   "y": 180
+  },
+  "facing=north,shape=0,wall=false": {
+   "model": "kiko:block/photo_frame_table_portrait",
+   "y": 180
+  },
+  "facing=north,shape=1,wall=true": {
+   "model": "kiko:block/photo_frame_wall_landscape",
+   "y": 180
+  },
+  "facing=north,shape=1,wall=false": {
+   "model": "kiko:block/photo_frame_table_landscape",
+   "y": 180
+  },
+  "facing=north,shape=2,wall=true": {
+   "model": "kiko:block/photo_frame_wall_square",
+   "y": 180
+  },
+  "facing=north,shape=2,wall=false": {
+   "model": "kiko:block/photo_frame_table_square",
+   "y": 180
+  },
+  "facing=east,shape=0,wall=true": {
+   "model": "kiko:block/photo_frame_wall_portrait",
+   "y": 270
+  },
+  "facing=east,shape=0,wall=false": {
+   "model": "kiko:block/photo_frame_table_portrait",
+   "y": 270
+  },
+  "facing=east,shape=1,wall=true": {
+   "model": "kiko:block/photo_frame_wall_landscape",
+   "y": 270
+  },
+  "facing=east,shape=1,wall=false": {
+   "model": "kiko:block/photo_frame_table_landscape",
+   "y": 270
+  },
+  "facing=east,shape=2,wall=true": {
+   "model": "kiko:block/photo_frame_wall_square",
+   "y": 270
+  },
+  "facing=east,shape=2,wall=false": {
+   "model": "kiko:block/photo_frame_table_square",
+   "y": 270
+  }
+ }
+}

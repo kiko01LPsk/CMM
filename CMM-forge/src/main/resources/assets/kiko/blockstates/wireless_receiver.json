@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "kiko:block/wireless_receiver_off"
+  },
+  "powered=true": {
+   "model": "kiko:block/wireless_receiver_on"
+  }
+ }
+}
