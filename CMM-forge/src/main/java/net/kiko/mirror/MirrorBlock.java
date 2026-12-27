@@ -113,6 +113,18 @@ public class MirrorBlock extends HorizontalDirectionalBlock implements EntityBlo
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide || !(level.getBlockEntity(pos) instanceof MirrorBlockEntity me)) return;
+        for (BlockPos g : group(level, pos)) {
+            if (!g.equals(pos) && level.getBlockEntity(g) instanceof MirrorBlockEntity other) {
+                me.set(other.showPlayers(), other.showOthers(), other.showRoom());
+                break;
+            }
+        }
+    }
+
+    @Override
     public BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos npos) {
         if (dir == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
             return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();

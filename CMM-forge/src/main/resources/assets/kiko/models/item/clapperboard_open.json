@@ -226,12 +226,12 @@
   "thirdperson_righthand": {
    "rotation": [
     90,
-    90,
+    180,
     0
    ],
    "translation": [
     0,
-    0,
+    3,
     3
    ],
    "scale": [
@@ -243,12 +243,12 @@
   "thirdperson_lefthand": {
    "rotation": [
     90,
-    -90,
+    180,
     0
    ],
    "translation": [
     0,
-    0,
+    3,
     3
    ],
    "scale": [

@@ -172,7 +172,6 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             RenderSystem.depthMask(true);
             RenderSystem.depthFunc(GL11.GL_ALWAYS);
             GL11.glDepthRange(1.0D, 1.0D);
-            if (!blocks) RenderSystem.colorMask(true, true, true, true); // no room: the background of the glass is plain silver
             for (Piece p : pieces) quad(p.m, p.x1, p.y1, p.x2, p.y2, z, 190, 200, 212);
             RenderSystem.colorMask(false, false, false, false);
             GL11.glDepthRange(0.0D, 1.0D);

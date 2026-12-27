@@ -32,7 +32,10 @@ public final class MirrorNet {
             ctx.get().enqueueWork(() -> {
                 if (player == null || !player.getAbilities().mayBuild) return;
                 if (player.distanceToSqr(m.pos.getX() + 0.5D, m.pos.getY() + 0.5D, m.pos.getZ() + 0.5D) > 100.0D) return;
-                if (player.level().isLoaded(m.pos) && player.level().getBlockEntity(m.pos) instanceof MirrorBlockEntity be) be.set(m.players, m.others, m.room);
+                if (!player.level().isLoaded(m.pos)) return;
+                for (BlockPos g : MirrorBlock.group(player.level(), m.pos)) { // every connected mirror gets the same settings
+                    if (player.level().getBlockEntity(g) instanceof MirrorBlockEntity be) be.set(m.players, m.others, m.room);
+                }
             });
             ctx.get().setPacketHandled(true);
         }
