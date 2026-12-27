@@ -47,6 +47,7 @@ public class PlanRenderer implements BlockEntityRenderer<PlanBlockEntity> {
         } else {
             pose.mulPose(Axis.YP.rotationDegrees(-f.toYRot()));
         }
+        pose.mulPose(Axis.ZP.rotationDegrees(-90.0F * st.getValue(PlanBlock.SPIN))); // turned by right-clicking
         ResourceLocation tex = new ResourceLocation("kiko", "textures/plan/" + d.id() + ".png");
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(tex));
         Matrix4f m = pose.last().pose();

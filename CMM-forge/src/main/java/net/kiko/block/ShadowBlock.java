@@ -9,6 +9,13 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -41,18 +48,37 @@ public class ShadowBlock extends Block {
     private static Block block;
     private static Item item;
 
+    /** How dark it is, 1 (faint) to 15 (almost black). Right-click with the item to change it. */
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 15);
+
     public ShadowBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 12));
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LEVEL);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return Shapes.block(); // so it can be pointed at and broken
+        // the outline (and so breaking) only exists while you hold the item, like a light block
+        return item != null && ctx.isHoldingItem(item) ? Shapes.block() : Shapes.empty();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean skipRendering(BlockState state, BlockState adjacent, Direction dir) {
+        return adjacent.is(this); // neighbouring shadow blocks melt into one dark volume
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!isShadowItem(player.getItemInHand(hand))) return InteractionResult.PASS;
+        if (!level.isClientSide) level.setBlock(pos, state.setValue(LEVEL, state.getValue(LEVEL) % 15 + 1), 3);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
@@ -60,15 +86,10 @@ public class ShadowBlock extends Block {
         return Shapes.empty(); // walk straight through
     }
 
-    @Override
-    public VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return Shapes.empty();
-    }
-
     /** No light passes (15 = like stone). Not marked with @Override on purpose: the light engine reads this value. */
     @SuppressWarnings("deprecation")
     public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
-        return 15;
+        return state.getValue(LEVEL);
     }
 
     @Override

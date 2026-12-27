@@ -266,13 +266,13 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         pose.translate(n.x * c - leader.getX(), n.y * c - leader.getY(), n.z * c - leader.getZ());
         pose.scale(n.x != 0 ? -1.0F : 1.0F, 1.0F, n.z != 0 ? -1.0F : 1.0F);
         try {
-            for (int d = 1; d <= DEPTH; d++) {
+            for (int d = 0; d <= DEPTH; d++) { // layer 0 = the mirror's own layer: walls and blocks right beside it stick out in front of the glass
                 for (int t = tmin; t <= tmax; t++) {
                     for (int h = ymin; h <= ymax; h++) {
                         mp.set(leader.getX() + right.getStepX() * t + facing.getStepX() * d, leader.getY() + h,
                                 leader.getZ() + right.getStepZ() * t + facing.getStepZ() * d);
                         BlockState bs = level.getBlockState(mp);
-                        if (bs.isAir() || bs.getRenderShape() != RenderShape.MODEL) continue;
+                        if (bs.isAir() || bs.getRenderShape() != RenderShape.MODEL || bs.getBlock() instanceof MirrorBlock) continue;
                         pose.pushPose();
                         pose.translate(mp.getX(), mp.getY(), mp.getZ());
                         renderer.renderBatched(bs, mp, level, pose, source.getBuffer(ItemBlockRenderTypes.getChunkRenderType(bs)), true, random);
