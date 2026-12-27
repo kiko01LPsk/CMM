@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,14 +35,61 @@ public class MirrorBlock extends HorizontalDirectionalBlock implements EntityBlo
     private static final VoxelShape S_NORTH = Block.box(0, 0, 14, 16, 16, 16);
     private static final VoxelShape S_EAST = Block.box(0, 0, 0, 2, 16, 16);
 
+    /** Which neighbours (on the same wall, facing the same way) this mirror is joined to; joined edges lose their frame. */
+    private static final java.util.Map<Direction, BooleanProperty> JOIN = java.util.Map.of(
+            Direction.NORTH, BlockStateProperties.NORTH, Direction.EAST, BlockStateProperties.EAST,
+            Direction.SOUTH, BlockStateProperties.SOUTH, Direction.WEST, BlockStateProperties.WEST,
+            Direction.UP, BlockStateProperties.UP, Direction.DOWN, BlockStateProperties.DOWN);
+
     public MirrorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH));
+        BlockState st = stateDefinition.any().setValue(FACING, Direction.SOUTH);
+        for (BooleanProperty p : JOIN.values()) st = st.setValue(p, false);
+        registerDefaultState(st);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+        for (BooleanProperty p : JOIN.values()) builder.add(p);
+    }
+
+    /** Looking at the mirror from the front, the world direction that points to the right. */
+    public static Direction rightOf(Direction facing) {
+        return switch (facing) {
+            case SOUTH -> Direction.EAST;
+            case WEST -> Direction.SOUTH;
+            case NORTH -> Direction.WEST;
+            default -> Direction.NORTH;
+        };
+    }
+
+    private static boolean joinsTo(BlockState me, BlockState other) {
+        return other.getBlock() instanceof MirrorBlock && other.getValue(FACING) == me.getValue(FACING);
+    }
+
+    /** All mirrors joined to this one (same wall, same side), this one included. */
+    public static java.util.List<BlockPos> group(BlockGetter level, BlockPos start) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        BlockState first = level.getBlockState(start);
+        if (!(first.getBlock() instanceof MirrorBlock)) { out.add(start); return out; }
+        Direction f = first.getValue(FACING);
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        queue.add(start);
+        seen.add(start);
+        while (!queue.isEmpty() && out.size() < 64) {
+            BlockPos at = queue.poll();
+            out.add(at);
+            for (Direction d : Direction.values()) {
+                if (d.getAxis() == f.getAxis()) continue;
+                BlockPos next = at.relative(d);
+                if (seen.contains(next)) continue;
+                BlockState st = level.getBlockState(next);
+                if (st.getBlock() instanceof MirrorBlock && st.getValue(FACING) == f) { seen.add(next); queue.add(next); }
+            }
+        }
+        return out;
     }
 
     /** FACING is the way the mirror looks (away from the wall). */
@@ -49,6 +98,10 @@ public class MirrorBlock extends HorizontalDirectionalBlock implements EntityBlo
         Direction face = ctx.getClickedFace();
         if (face.getAxis() == Direction.Axis.Y) return null;
         BlockState st = defaultBlockState().setValue(FACING, face);
+        for (Direction d : Direction.values()) {
+            if (d.getAxis() == face.getAxis()) continue;
+            st = st.setValue(JOIN.get(d), joinsTo(st, ctx.getLevel().getBlockState(ctx.getClickedPos().relative(d))));
+        }
         return st.canSurvive(ctx.getLevel(), ctx.getClickedPos()) ? st : null;
     }
 
@@ -64,6 +117,7 @@ public class MirrorBlock extends HorizontalDirectionalBlock implements EntityBlo
         if (dir == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
             return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
         }
+        if (dir.getAxis() != state.getValue(FACING).getAxis()) return state.setValue(JOIN.get(dir), joinsTo(state, neighbor));
         return state;
     }
 

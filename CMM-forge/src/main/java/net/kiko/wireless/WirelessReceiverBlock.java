@@ -10,48 +10,76 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.ArrayList;
 
-/** Gives a short redstone signal when a wireless button with the same number is pressed. */
+/** A tiny receiver for a wall, floor or ceiling. It gives redstone power while its channel is switched on. */
 public class WirelessReceiverBlock extends Block implements EntityBlock {
 
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    /** How long the signal lasts, in ticks. */
-    public static final int PULSE = 15;
-
-    private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 5.0, 13.0);
 
     public WirelessReceiverBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(POWERED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(POWERED);
+        builder.add(FACING, POWERED);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPE;
+        return WirelessShapes.of(state.getValue(FACING), 2.0, 2.0, 4.5);
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        Direction f = state.getValue(FACING);
+        BlockPos behind = pos.relative(f.getOpposite());
+        return level.getBlockState(behind).isFaceSturdy(level, behind, f);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        BlockState st = defaultBlockState().setValue(FACING, ctx.getClickedFace());
+        return st.canSurvive(ctx.getLevel(), ctx.getClickedPos()) ? st : null;
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos npos) {
+        if (dir == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
+        return state;
     }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new WirelessBlockEntity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        super.onPlace(state, level, pos, old, moving);
+        if (!level.isClientSide && !old.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
@@ -69,8 +97,8 @@ public class WirelessReceiverBlock extends Block implements EntityBlock {
         return state.getValue(POWERED) ? 15 : 0;
     }
 
-    /** Sends a pulse to every loaded receiver on this number; returns how many were reached. */
-    public static int sendSignal(ServerLevel level, int channel) {
+    /** Switches every loaded receiver on this number on or off; returns how many were reached. */
+    public static int setSignal(ServerLevel level, int channel, boolean on) {
         WirelessRegistry reg = WirelessRegistry.get(level);
         int reached = 0;
         for (long l : new ArrayList<>(reg.receivers(channel))) {
@@ -81,33 +109,27 @@ public class WirelessReceiverBlock extends Block implements EntityBlock {
                 reg.remove(true, p, channel); // it is gone
                 continue;
             }
-            receiver.pulse(level, p, st);
+            receiver.apply(level, p, st, on);
             reached++;
         }
         return reached;
     }
 
-    private void pulse(ServerLevel level, BlockPos pos, BlockState state) {
-        if (!state.getValue(POWERED)) {
-            level.setBlock(pos, state.setValue(POWERED, true), 3);
-            notifyAround(level, pos);
-            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.3F, 1.2F);
-        }
-        level.scheduleTick(pos, this, PULSE);
-    }
-
-    private void notifyAround(Level level, BlockPos pos) {
+    private void apply(ServerLevel level, BlockPos pos, BlockState state, boolean on) {
+        if (state.getValue(POWERED) == on) return;
+        level.setBlock(pos, state.setValue(POWERED, on), 3);
         level.updateNeighborsAt(pos, this);
         for (Direction d : Direction.values()) level.updateNeighborsAt(pos.relative(d), this);
+        level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
     }
 
+    /** Follows the state of its channel (after placing, loading or being re-paired). */
     @Override
     @SuppressWarnings("deprecation")
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (state.getValue(POWERED)) {
-            level.setBlock(pos, state.setValue(POWERED, false), 3);
-            notifyAround(level, pos);
-            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.3F, 1.0F);
+        if (level.getBlockEntity(pos) instanceof WirelessBlockEntity be) {
+            int channel = be.getChannel();
+            apply(level, pos, state, channel > 0 && WirelessRegistry.get(level).isActive(channel));
         }
     }
 
@@ -131,7 +153,10 @@ public class WirelessReceiverBlock extends Block implements EntityBlock {
             if (level instanceof ServerLevel sl && level.getBlockEntity(pos) instanceof WirelessBlockEntity be) {
                 WirelessRegistry.get(sl).remove(true, pos, be.getChannel());
             }
-            if (state.getValue(POWERED)) notifyAround(level, pos);
+            if (state.getValue(POWERED)) {
+                level.updateNeighborsAt(pos, this);
+                for (Direction d : Direction.values()) level.updateNeighborsAt(pos.relative(d), this);
+            }
         }
         super.onRemove(state, level, pos, newState, moving);
     }

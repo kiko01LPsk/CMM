@@ -1,19 +1,559 @@
 {
- "variants": {
-  "facing=south": {
-   "model": "kiko:block/mirror"
+ "multipart": [
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_glass"
+   }
   },
-  "facing=west": {
-   "model": "kiko:block/mirror",
-   "y": 90
+  {
+   "when": {
+    "facing": "south",
+    "up": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_top"
+   }
   },
-  "facing=north": {
-   "model": "kiko:block/mirror",
-   "y": 180
+  {
+   "when": {
+    "facing": "south",
+    "down": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_bottom"
+   }
   },
-  "facing=east": {
-   "model": "kiko:block/mirror",
-   "y": 270
+  {
+   "when": {
+    "facing": "south",
+    "east": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "west": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_left"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "west": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tl"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "east": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tr"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "west": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_bl"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "east": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_br"
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_glass",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "up": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "down": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "south": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "north": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "north": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tl",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "south": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tr",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "north": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_bl",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "south": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_br",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_glass",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "up": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "down": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "west": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "east": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "east": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tl",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "west": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tr",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "east": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_bl",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "west": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_br",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_glass",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "up": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "down": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "north": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "south": "false"
+   },
+   "apply": {
+    "model": "kiko:block/mirror_bar_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "south": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tl",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "OR": [
+       {
+        "up": "false"
+       },
+       {
+        "north": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_tr",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "south": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_bl",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "OR": [
+       {
+        "down": "false"
+       },
+       {
+        "north": "false"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "kiko:block/mirror_corner_br",
+    "y": 270
+   }
   }
- }
+ ]
 }

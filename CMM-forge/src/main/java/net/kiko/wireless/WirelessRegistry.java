@@ -17,6 +17,14 @@ public final class WirelessRegistry extends SavedData {
 
     private final Map<Integer, Set<Long>> receivers = new HashMap<>();
     private final Map<Integer, Set<Long>> buttons = new HashMap<>();
+    /** Channels that are switched on right now (the buttons work like levers). */
+    private final Set<Integer> active = new HashSet<>();
+
+    public boolean isActive(int channel) { return active.contains(channel); }
+
+    public void setActive(int channel, boolean on) {
+        if (on ? active.add(channel) : active.remove(channel)) setDirty();
+    }
 
     public static WirelessRegistry get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(WirelessRegistry::load, WirelessRegistry::new, "kiko_wireless");
@@ -58,6 +66,7 @@ public final class WirelessRegistry extends SavedData {
         write(list, receivers, true);
         write(list, buttons, false);
         tag.put("Devices", list);
+        tag.putIntArray("Active", active.stream().mapToInt(Integer::intValue).toArray());
         return tag;
     }
 
@@ -80,6 +89,7 @@ public final class WirelessRegistry extends SavedData {
             CompoundTag c = list.getCompound(i);
             reg.add(c.getBoolean("R"), BlockPos.of(c.getLong("Pos")), c.getInt("Ch"));
         }
+        for (int ch : tag.getIntArray("Active")) reg.active.add(ch);
         reg.setDirty(false);
         return reg;
     }

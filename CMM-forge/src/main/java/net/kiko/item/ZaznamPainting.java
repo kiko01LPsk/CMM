@@ -46,7 +46,7 @@ public final class ZaznamPainting {
     public static void onTabContents(BuildCreativeModeTabContentsEvent event) {
         RegistryObject<CreativeModeTab> tab = ModItems.KIKO_GROUP;
         if (tab.isPresent() && event.getTabKey().equals(tab.getKey())) {
-            ITEMS.forEach(item -> event.accept(item.getDefaultInstance()));
+            // replaced by the plan "Záznam" (new style); the old painting stays registered so placed ones keep working
         }
     }
 }

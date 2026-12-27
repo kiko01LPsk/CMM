@@ -13,12 +13,22 @@ import net.minecraft.world.level.block.state.BlockState;
 public class PhotoFrameBlockEntity extends BlockEntity {
 
     private String photo = "";
+    private boolean blackBackground;
 
     public PhotoFrameBlockEntity(BlockPos pos, BlockState state) {
         super(PhotoFrame.entityType(), pos, state);
     }
 
     public String getPhoto() { return photo; }
+
+    /** What shows behind a picture with transparent parts: white (default) or black. */
+    public boolean isBlackBackground() { return blackBackground; }
+
+    public void setBlackBackground(boolean black) {
+        this.blackBackground = black;
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
 
     public void setPhoto(String hash) {
         this.photo = hash == null ? "" : hash;
@@ -30,12 +40,14 @@ public class PhotoFrameBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putString("Photo", photo);
+        tag.putBoolean("Black", blackBackground);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         photo = tag.getString("Photo");
+        blackBackground = tag.getBoolean("Black");
     }
 
     @Override

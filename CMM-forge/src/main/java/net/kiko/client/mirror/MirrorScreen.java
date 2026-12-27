@@ -39,7 +39,7 @@ public class MirrorScreen extends Screen {
 
     private Component othersText() { return Component.literal("Other creatures in the mirror: " + (others ? "On" : "Off")); }
 
-    private Component roomText() { return Component.literal("Reflect the whole room: " + (room ? "On" : "Off")); }
+    private Component roomText() { return Component.literal("Reflect the room: " + (room ? "On" : "Off")); }
 
     private void send() {
         MirrorNet.CHANNEL.sendToServer(new MirrorNet.Set(pos, players, others, room));

@@ -15,6 +15,8 @@ import net.minecraft.core.Direction;
 /** Draws the picture on the front of a photo frame (cropped to fill the opening, never stretched). */
 public class PhotoFrameRenderer implements BlockEntityRenderer<PhotoFrameBlockEntity> {
 
+    private static final net.minecraft.resources.ResourceLocation WHITE = new net.minecraft.resources.ResourceLocation("minecraft", "textures/misc/white.png");
+
     public PhotoFrameRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
@@ -41,9 +43,17 @@ public class PhotoFrameRenderer implements BlockEntityRenderer<PhotoFrameBlockEn
         pose.translate(0.5D, 0.0D, 0.5D);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
         pose.translate(-0.5D, 0.0D, -0.5D);
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(photo.texture()));
         var m = pose.last().pose();
         var n = pose.last().normal();
+        // solid white or black behind the picture, for pictures with transparent parts
+        int bg = be.isBlackBackground() ? 0 : 255;
+        VertexConsumer back = buffers.getBuffer(RenderType.entitySolid(WHITE));
+        float zb = z - 0.0004F;
+        back.vertex(m, x1, y1, zb).color(bg, bg, bg, 255).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0.0F, 0.0F, 1.0F).endVertex();
+        back.vertex(m, x2, y1, zb).color(bg, bg, bg, 255).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0.0F, 0.0F, 1.0F).endVertex();
+        back.vertex(m, x2, y2, zb).color(bg, bg, bg, 255).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0.0F, 0.0F, 1.0F).endVertex();
+        back.vertex(m, x1, y2, zb).color(bg, bg, bg, 255).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0.0F, 0.0F, 1.0F).endVertex();
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(photo.texture()));
         // seen from the front: bottom-left, bottom-right, top-right, top-left
         vertex(vc, m, n, x1, y1, z, u0, v1, light);
         vertex(vc, m, n, x2, y1, z, u1, v1, light);

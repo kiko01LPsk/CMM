@@ -52,7 +52,7 @@ public final class WirelessRedstone {
             helper.register(id("wireless_receiver"), receiver);
         });
         event.register(ForgeRegistries.Keys.ITEMS, helper -> {
-            buttonItem = blockItem(button, "Wireless button");
+            buttonItem = blockItem(button, "Wireless switch");
             receiverItem = blockItem(receiver, "Wireless receiver");
             tuner = new WirelessTunerItem(new Item.Properties().stacksTo(1));
             helper.register(id("wireless_button"), buttonItem);

@@ -29,6 +29,7 @@ public class WirelessBlockEntity extends BlockEntity {
         int next = Math.max(0, Math.min(MAX_CHANNEL, value));
         if (level instanceof ServerLevel sl) WirelessRegistry.get(sl).move(isReceiver(), worldPosition, channel, next);
         channel = next;
+        syncReceiver();
         setChanged();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
@@ -37,6 +38,12 @@ public class WirelessBlockEntity extends BlockEntity {
     public void onLoad() {
         super.onLoad();
         if (level instanceof ServerLevel sl) WirelessRegistry.get(sl).add(isReceiver(), worldPosition, channel);
+        syncReceiver();
+    }
+
+    /** A receiver takes over the on / off state of its channel a moment later (on load, on placing, when re-paired). */
+    private void syncReceiver() {
+        if (level instanceof ServerLevel sl && isReceiver()) sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
     }
 
     @Override

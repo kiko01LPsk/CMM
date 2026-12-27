@@ -18,6 +18,12 @@ public class PhotoFrameScreen extends Screen {
 
     private final BlockPos pos;
     private final List<Button> shapeButtons = new ArrayList<>();
+    private Button bgButton;
+
+    private Component bgText() {
+        PhotoFrameBlockEntity f = be();
+        return Component.literal("Transparent parts: " + (f != null && f.isBlackBackground() ? "Black" : "White"));
+    }
     private String message = "Ctrl+V pastes a picture you copied. PNG, JPG, GIF or BMP, up to 8 MB.";
     private volatile boolean busy;
 
@@ -46,7 +52,15 @@ public class PhotoFrameScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Choose file..."), b -> choose()).bounds(cx + 2, top + 50, 148, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Remove picture"), b ->
                 PhotoNet.CHANNEL.sendToServer(new PhotoNet.Action(pos, PhotoNet.ACT_CLEAR, 0))).bounds(cx - 150, top + 74, 148, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx + 2, top + 74, 148, 20).build());
+        bgButton = addRenderableWidget(Button.builder(bgText(), b -> {
+            PhotoFrameBlockEntity f = be();
+            boolean black = f != null && f.isBlackBackground();
+            PhotoNet.CHANNEL.sendToServer(new PhotoNet.Action(pos, PhotoNet.ACT_BG, black ? 0 : 1));
+            // show the change at once; the server confirms it a moment later
+            if (f != null) f.setBlackBackground(!black);
+            b.setMessage(bgText());
+        }).bounds(cx + 2, top + 74, 148, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 50, top + 98, 100, 20).build());
     }
 
     @Override
@@ -112,7 +126,7 @@ public class PhotoFrameScreen extends Screen {
         super.render(g, mouseX, mouseY, partialTick);
         float progress = PhotoUploader.progress();
         String line = progress >= 0 ? "Sending... " + Math.round(progress * 100) + "%" : message;
-        g.drawCenteredString(font, Component.literal(line), cx, top + 102, 0xE0E0E0);
+        g.drawCenteredString(font, Component.literal(line), cx, top + 126, 0xE0E0E0);
     }
 
     @Override

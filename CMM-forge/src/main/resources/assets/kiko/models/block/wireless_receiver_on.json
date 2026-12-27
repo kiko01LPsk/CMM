@@ -9,136 +9,64 @@
  "elements": [
   {
    "from": [
-    3,
+    6,
     0,
-    3
+    6
    ],
    "to": [
-    13,
-    5,
-    13
+    10,
+    2,
+    10
    ],
    "faces": {
     "north": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#side"
     },
     "south": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#side"
     },
     "east": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#side"
     },
     "west": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#side"
     },
     "up": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#top"
     },
     "down": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#top"
+     "texture": "#side"
     }
    }
   },
   {
    "from": [
     7.5,
-    5,
+    2,
     7.5
    ],
    "to": [
     8.5,
-    10,
+    4.5,
     8.5
    ],
    "faces": {
     "north": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     },
     "south": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     },
     "east": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     },
     "west": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     },
     "up": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     },
     "down": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
      "texture": "#ant"
     }
    }
@@ -152,37 +80,37 @@
     0
    ],
    "scale": [
-    1.8,
-    1.8,
-    1.8
+    2.6,
+    2.6,
+    2.6
    ]
   },
   "fixed": {
    "scale": [
-    1.6,
-    1.6,
-    1.6
+    2.6,
+    2.6,
+    2.6
    ]
   },
   "ground": {
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    1.5,
+    1.5,
+    1.5
    ]
   },
   "thirdperson_righthand": {
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    1,
+    1,
+    1
    ]
   },
   "firstperson_righthand": {
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    1,
+    1,
+    1
    ]
   }
  }

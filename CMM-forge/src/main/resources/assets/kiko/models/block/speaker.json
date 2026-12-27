@@ -35,7 +35,7 @@
       16,
       16
      ],
-     "texture": "#front"
+     "texture": "#side"
     },
     "east": {
      "uv": [
@@ -62,7 +62,7 @@
       16,
       16
      ],
-     "texture": "#top"
+     "texture": "#front"
     },
     "down": {
      "uv": [

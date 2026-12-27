@@ -48,7 +48,7 @@ public final class PhotoNet {
     /** Size of one piece coming to a player. */
     public static final int DOWN_CHUNK = 200_000;
 
-    public static final int ACT_SHAPE = 0, ACT_CLEAR = 1;
+    public static final int ACT_SHAPE = 0, ACT_CLEAR = 1, ACT_BG = 2;
 
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "CMM photo worker");
@@ -186,6 +186,8 @@ public final class PhotoNet {
                     level.setBlock(m.pos, state.setValue(PhotoFrameBlock.SHAPE, Math.max(0, Math.min(2, m.value))), 3);
                 } else if (m.action == ACT_CLEAR && level.getBlockEntity(m.pos) instanceof PhotoFrameBlockEntity be) {
                     be.setPhoto("");
+                } else if (m.action == ACT_BG && level.getBlockEntity(m.pos) instanceof PhotoFrameBlockEntity be) {
+                    be.setBlackBackground(m.value != 0);
                 }
             });
             ctx.get().setPacketHandled(true);

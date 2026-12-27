@@ -175,16 +175,16 @@
     0
    ],
    "scale": [
-    1.0,
-    1.0,
-    1.0
+    1.7,
+    1.7,
+    1.7
    ]
   },
   "firstperson_righthand": {
    "rotation": [
     0,
     -15,
-    0
+    -90
    ],
    "translation": [
     0,
@@ -201,7 +201,7 @@
    "rotation": [
     0,
     15,
-    0
+    -90
    ],
    "translation": [
     0,
@@ -218,7 +218,7 @@
    "rotation": [
     90,
     180,
-    0
+    -90
    ],
    "translation": [
     0,
@@ -235,7 +235,7 @@
    "rotation": [
     90,
     180,
-    0
+    -90
    ],
    "translation": [
     0,
