@@ -59,8 +59,15 @@ public class MonitorSetC2SPacket {
         ServerPlayer sender = ctx.get().getSender();
         if (sender == null || !sender.getAbilities().mayBuild) return;
         Level level = sender.level();
-        if (sender.distanceToSqr(msg.pos.getX() + 0.5D, msg.pos.getY() + 0.5D, msg.pos.getZ() + 0.5D) > 256.0D) return;
         if (!level.isLoaded(msg.pos)) return;
+        if (sender.distanceToSqr(msg.pos.getX() + 0.5D, msg.pos.getY() + 0.5D, msg.pos.getZ() + 0.5D) > 256.0D) {
+            // too far to touch: only the monitor remote reaches further, and only the screen you are looking straight at
+            if (!net.kiko.screen.MonitorRemoteItem.holding(sender)) return;
+            BlockPos target = net.kiko.screen.MonitorRemoteItem.target(sender);
+            if (target == null) return;
+            ScreenGroup seen = ScreenGroup.find(level, target);
+            if (seen == null || !seen.members.contains(msg.pos)) return;
+        }
 
         String url = msg.url.trim();
         for (int i = 0; i < url.length(); i++) {

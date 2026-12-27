@@ -68,5 +68,11 @@
     "sounds": [
       "kiko:walkman_eject"
     ]
+  },
+  "clapperboard_clap": {
+    "subtitle": "subtitles.kiko.clapperboard_clap",
+    "sounds": [
+      "kiko:clapperboard_clap"
+    ]
   }
 }

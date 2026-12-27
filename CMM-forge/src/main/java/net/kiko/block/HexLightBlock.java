@@ -86,7 +86,39 @@ public class HexLightBlock extends Block {
     public InteractionResult use(BlockState st, Level lv, BlockPos pos, Player pl, InteractionHand h, BlockHitResult hit) {
         BlockState ns = st.cycle(LIT);
         lv.setBlock(pos, ns, 3);
+        if (!lv.isClientSide) setConnected(lv, pos, st.getValue(ATTACH), ns.getValue(LIT));
         lv.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, ns.getValue(LIT) ? 0.6F : 0.5F);
         return InteractionResult.sidedSuccess(lv.isClientSide);
+    }
+
+    /** Every hexagon light that touches this one on the same surface (and so on, all the way across the mesh) gets the same on / off. */
+    private static void setConnected(Level lv, BlockPos start, Direction attach, boolean lit) {
+        Direction.Axis ax = attach.getAxis();
+        // the two directions that lie in the surface
+        Direction u = ax == Direction.Axis.Y ? Direction.EAST : Direction.UP;
+        Direction v = ax == Direction.Axis.Z ? Direction.EAST : (ax == Direction.Axis.Y ? Direction.SOUTH : Direction.SOUTH);
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.HashSet<BlockPos> seen = new java.util.HashSet<>();
+        queue.add(start);
+        seen.add(start);
+        int changed = 0;
+        while (!queue.isEmpty() && seen.size() < 512) {
+            BlockPos at = queue.poll();
+            for (int a = -1; a <= 1; a++) {
+                for (int b = -1; b <= 1; b++) {
+                    if (a == 0 && b == 0) continue;
+                    BlockPos next = at.relative(u, a).relative(v, b);
+                    if (!seen.add(next)) continue;
+                    BlockState other = lv.getBlockState(next);
+                    if (!(other.getBlock() instanceof HexLightBlock) || other.getValue(ATTACH) != attach) continue;
+                    queue.add(next);
+                    if (other.getValue(LIT) != lit) {
+                        lv.setBlock(next, other.setValue(LIT, lit), 3);
+                        changed++;
+                    }
+                }
+            }
+        }
+        if (changed > 0) lv.playSound(null, start, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.2F, lit ? 0.7F : 0.6F);
     }
 }
