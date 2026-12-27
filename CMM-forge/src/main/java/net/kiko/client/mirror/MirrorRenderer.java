@@ -129,6 +129,12 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             RenderSystem.colorMask(true, true, true, true);
             // 4) the reflections, only inside the marked area
             drawReflections(mc, pose, targets, p0, n, bp, partialTick);
+            // 5) put the mirror's own depth back, so shader packs (which shade from the depth buffer) still see a solid mirror
+            GL11.glStencilFunc(GL11.GL_EQUAL, 1, 0xFF);
+            RenderSystem.colorMask(false, false, false, false);
+            RenderSystem.depthMask(true);
+            RenderSystem.depthFunc(GL11.GL_ALWAYS);
+            quad(m, x1, y1, x2, y2, z, 0, 0, 0, false);
         } catch (Throwable t) {
             broken = true;
             KikoMod.LOGGER.warn("[kiko] mirror reflections switched off after an error", t);

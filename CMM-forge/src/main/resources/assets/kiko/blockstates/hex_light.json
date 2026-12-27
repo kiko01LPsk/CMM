@@ -1,105 +1,209 @@
 {
  "variants": {
-  "attach=up,lit=true,odd=false": {
+  "attach=up,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on"
   },
-  "attach=up,lit=true,odd=true": {
+  "attach=up,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on"
+  },
+  "attach=up,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on"
   },
-  "attach=up,lit=false,odd=false": {
+  "attach=up,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on"
+  },
+  "attach=up,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off"
   },
-  "attach=up,lit=false,odd=true": {
+  "attach=up,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off"
+  },
+  "attach=up,lit=false,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_off"
   },
-  "attach=down,lit=true,odd=false": {
+  "attach=up,lit=false,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_off"
+  },
+  "attach=down,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on",
    "x": 180
   },
-  "attach=down,lit=true,odd=true": {
+  "attach=down,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on",
+   "x": 180
+  },
+  "attach=down,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on",
    "x": 180
   },
-  "attach=down,lit=false,odd=false": {
+  "attach=down,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on",
+   "x": 180
+  },
+  "attach=down,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off",
    "x": 180
   },
-  "attach=down,lit=false,odd=true": {
+  "attach=down,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off",
+   "x": 180
+  },
+  "attach=down,lit=false,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_off",
    "x": 180
   },
-  "attach=north,lit=true,odd=false": {
+  "attach=down,lit=false,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_off",
+   "x": 180
+  },
+  "attach=north,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on",
    "x": 90
   },
-  "attach=north,lit=true,odd=true": {
+  "attach=north,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on",
+   "x": 90
+  },
+  "attach=north,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on",
    "x": 90
   },
-  "attach=north,lit=false,odd=false": {
+  "attach=north,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on",
+   "x": 90
+  },
+  "attach=north,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off",
    "x": 90
   },
-  "attach=north,lit=false,odd=true": {
+  "attach=north,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off",
+   "x": 90
+  },
+  "attach=north,lit=false,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_off",
    "x": 90
   },
-  "attach=east,lit=true,odd=false": {
+  "attach=north,lit=false,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_off",
+   "x": 90
+  },
+  "attach=east,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on",
    "x": 90,
    "y": 90
   },
-  "attach=east,lit=true,odd=true": {
+  "attach=east,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on",
+   "x": 90,
+   "y": 90
+  },
+  "attach=east,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on",
    "x": 90,
    "y": 90
   },
-  "attach=east,lit=false,odd=false": {
+  "attach=east,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on",
+   "x": 90,
+   "y": 90
+  },
+  "attach=east,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off",
    "x": 90,
    "y": 90
   },
-  "attach=east,lit=false,odd=true": {
+  "attach=east,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off",
+   "x": 90,
+   "y": 90
+  },
+  "attach=east,lit=false,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_off",
    "x": 90,
    "y": 90
   },
-  "attach=south,lit=true,odd=false": {
+  "attach=east,lit=false,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_off",
+   "x": 90,
+   "y": 90
+  },
+  "attach=south,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on",
    "x": 90,
    "y": 180
   },
-  "attach=south,lit=true,odd=true": {
+  "attach=south,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on",
+   "x": 90,
+   "y": 180
+  },
+  "attach=south,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on",
    "x": 90,
    "y": 180
   },
-  "attach=south,lit=false,odd=false": {
+  "attach=south,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on",
+   "x": 90,
+   "y": 180
+  },
+  "attach=south,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off",
    "x": 90,
    "y": 180
   },
-  "attach=south,lit=false,odd=true": {
+  "attach=south,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off",
+   "x": 90,
+   "y": 180
+  },
+  "attach=south,lit=false,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_off",
    "x": 90,
    "y": 180
   },
-  "attach=west,lit=true,odd=false": {
+  "attach=south,lit=false,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_off",
+   "x": 90,
+   "y": 180
+  },
+  "attach=west,lit=true,odd=false,powered=false": {
    "model": "kiko:block/hex_light_on",
    "x": 90,
    "y": 270
   },
-  "attach=west,lit=true,odd=true": {
+  "attach=west,lit=true,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_on",
+   "x": 90,
+   "y": 270
+  },
+  "attach=west,lit=true,odd=true,powered=false": {
    "model": "kiko:block/hex_light_odd_on",
    "x": 90,
    "y": 270
   },
-  "attach=west,lit=false,odd=false": {
+  "attach=west,lit=true,odd=true,powered=true": {
+   "model": "kiko:block/hex_light_odd_on",
+   "x": 90,
+   "y": 270
+  },
+  "attach=west,lit=false,odd=false,powered=false": {
    "model": "kiko:block/hex_light_off",
    "x": 90,
    "y": 270
   },
-  "attach=west,lit=false,odd=true": {
+  "attach=west,lit=false,odd=false,powered=true": {
+   "model": "kiko:block/hex_light_off",
+   "x": 90,
+   "y": 270
+  },
+  "attach=west,lit=false,odd=true,powered=false": {
+   "model": "kiko:block/hex_light_odd_off",
+   "x": 90,
+   "y": 270
+  },
+  "attach=west,lit=false,odd=true,powered=true": {
    "model": "kiko:block/hex_light_odd_off",
    "x": 90,
    "y": 270

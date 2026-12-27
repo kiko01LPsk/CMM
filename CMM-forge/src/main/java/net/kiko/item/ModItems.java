@@ -634,9 +634,6 @@ public class ModItems {
                         output.accept(PAINTING_KAPPER.get().getDefaultInstance());
                         output.accept(PAINTING_CAM.get().getDefaultInstance());
                         output.accept(PAINTING_OLD_LOGO.get().getDefaultInstance());
-                        output.accept(PAINTING_MAWHENNA_SYMBOL.get().getDefaultInstance());
-                        output.accept(PAINTING_MAWHENNA_SYMBOL_SMALL.get().getDefaultInstance());
-                        output.accept(PAINTING_MAWHENNA_LOGO.get().getDefaultInstance());
                         output.accept(PAINTING_BIGGERD.get().getDefaultInstance());
                         output.accept(PAINTING_TOMCAIK.get().getDefaultInstance());
                         output.accept(PAINTING_DEYD.get().getDefaultInstance());

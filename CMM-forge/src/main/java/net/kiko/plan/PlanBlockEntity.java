@@ -27,6 +27,11 @@ public class PlanBlockEntity extends BlockEntity {
     }
 
     @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(1.0D);
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putString("Plan", plan);

@@ -31,8 +31,9 @@ public class PlanRenderer implements BlockEntityRenderer<PlanBlockEntity> {
         Direction f = st.getValue(PlanBlock.FACING);
         Direction rot = st.getValue(PlanBlock.ROT);
 
-        float hw = 0.5F, hh = 0.5F;
-        if (d.width() >= d.height()) hh = 0.5F * d.height() / d.width(); else hw = 0.5F * d.width() / d.height();
+        float half = 0.5F * d.size();
+        float hw = half, hh = half;
+        if (d.width() >= d.height()) hh = half * d.height() / d.width(); else hw = half * d.width() / d.height();
 
         pose.pushPose();
         pose.translate(0.5D, 0.5D, 0.5D);

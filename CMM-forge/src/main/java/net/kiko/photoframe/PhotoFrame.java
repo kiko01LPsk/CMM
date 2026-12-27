@@ -61,7 +61,7 @@ public final class PhotoFrame {
     public static void onTabContents(BuildCreativeModeTabContentsEvent event) {
         RegistryObject<CreativeModeTab> tab = ModItems.KIKO_GROUP;
         if (tab.isPresent() && event.getTabKey().equals(tab.getKey()) && item != null) {
-            for (int i = 0; i < 3; i++) event.accept(stack(i, ""));
+            event.accept(stack(0, ""));
         }
     }
 }

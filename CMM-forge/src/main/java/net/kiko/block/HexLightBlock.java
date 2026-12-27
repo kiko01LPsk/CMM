@@ -28,6 +28,8 @@ public class HexLightBlock extends Block {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** Every second column is shifted half a block, so the hexagons interlock like a honeycomb. */
     public static final BooleanProperty ODD = BooleanProperty.create("odd");
+    /** Remembers whether a redstone signal was reaching this light, so only a change of the signal switches the mesh. */
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     private static final VoxelShape S_UP = Block.box(0, 14, 0, 16, 16, 16);
     private static final VoxelShape S_DOWN = Block.box(0, 0, 0, 16, 2, 16);
@@ -38,12 +40,12 @@ public class HexLightBlock extends Block {
 
     public HexLightBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(ATTACH, Direction.UP).setValue(LIT, true).setValue(ODD, false));
+        registerDefaultState(stateDefinition.any().setValue(ATTACH, Direction.UP).setValue(LIT, true).setValue(ODD, false).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(ATTACH, LIT, ODD);
+        b.add(ATTACH, LIT, ODD, POWERED);
     }
 
     @Override
@@ -73,7 +75,7 @@ public class HexLightBlock extends Block {
         BlockPos p = ctx.getClickedPos();
         Direction.Axis ax = st.getValue(ATTACH).getAxis();
         int col = ax == Direction.Axis.X ? p.getZ() : p.getX();
-        return st.setValue(ODD, (col & 1) != 0);
+        return st.setValue(ODD, (col & 1) != 0).setValue(POWERED, ctx.getLevel().hasNeighborSignal(p));
     }
 
     @Override
@@ -89,6 +91,16 @@ public class HexLightBlock extends Block {
         if (!lv.isClientSide) setConnected(lv, pos, st.getValue(ATTACH), ns.getValue(LIT));
         lv.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, ns.getValue(LIT) ? 0.6F : 0.5F);
         return InteractionResult.sidedSuccess(lv.isClientSide);
+    }
+
+    /** Redstone: a signal switches the whole connected mesh on, losing the signal switches it off. */
+    @Override
+    public void neighborChanged(BlockState st, Level lv, BlockPos pos, net.minecraft.world.level.block.Block block, BlockPos from, boolean moving) {
+        if (lv.isClientSide) return;
+        boolean power = lv.hasNeighborSignal(pos);
+        if (power == st.getValue(POWERED)) return;
+        lv.setBlock(pos, st.setValue(POWERED, power).setValue(LIT, power), 3);
+        setConnected(lv, pos, st.getValue(ATTACH), power);
     }
 
     /** Every hexagon light that touches this one on the same surface (and so on, all the way across the mesh) gets the same on / off. */

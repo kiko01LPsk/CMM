@@ -29,12 +29,15 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = KikoMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class Plans {
 
-    public record Def(String id, String name, int width, int height) {}
+    public record Def(String id, String name, int width, int height, int size) {}
 
     public static final Map<String, Def> DEFS = new LinkedHashMap<>();
     static {
-        add(new Def("pivnica", "Pivnica", 1427, 1102));
-        add(new Def("pracovna", "Pracovňa", 1426, 1103));
+        add(new Def("pivnica", "Pivnica", 1427, 1102, 1));
+        add(new Def("pracovna", "Pracovňa", 1426, 1103, 1));
+        add(new Def("mawhenna_symbol", "Mawhenna symbol", 512, 512, 2));
+        add(new Def("mawhenna_symbol_small", "Mawhenna symbol (small)", 256, 256, 1));
+        add(new Def("mawhenna_logo", "Mawhenna logo", 512, 512, 2));
     }
 
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
