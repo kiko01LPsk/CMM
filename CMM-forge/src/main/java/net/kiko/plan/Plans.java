@@ -39,6 +39,16 @@ public final class Plans {
         add(new Def("mawhenna_symbol", "Mawhenna symbol", 512, 512, 2));
         add(new Def("mawhenna_symbol_small", "Mawhenna symbol (small)", 256, 256, 1));
         add(new Def("mawhenna_logo", "Mawhenna logo", 512, 512, 2));
+        add(new Def("newspaper_1", "Newspaper 1 (house)", 1024, 1024, 1));
+        add(new Def("newspaper_2", "Newspaper 2", 1024, 1024, 1));
+        add(new Def("newspaper_3", "Newspaper 3", 1024, 1024, 1));
+        add(new Def("newspaper_4", "Newspaper 4", 1024, 1024, 1));
+        add(new Def("newspaper_5", "Newspaper 5", 1024, 1024, 1));
+        add(new Def("newspaper_6", "Newspaper 6", 1024, 1024, 1));
+        add(new Def("newspaper_7", "Newspaper 7", 1024, 1024, 1));
+        add(new Def("newspaper_8", "Newspaper 8", 1024, 1024, 1));
+        add(new Def("newspaper_9", "Newspaper 9", 1024, 1024, 1));
+        add(new Def("newspaper_10", "Newspaper 10", 1024, 1024, 1));
     }
 
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
