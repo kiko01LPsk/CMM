@@ -43,10 +43,20 @@ import net.minecraftforge.registries.RegistryObject;
  * the shadow blocks are. It registers itself and shows up in the CMM tab.
  */
 @Mod.EventBusSubscriber(modid = KikoMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class ShadowBlock extends Block {
+public class ShadowBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
 
     private static Block block;
     private static Item item;
+    private static net.minecraft.world.level.block.entity.BlockEntityType<ShadowBlockEntity> type;
+
+    public static net.minecraft.world.level.block.entity.BlockEntityType<ShadowBlockEntity> blockEntityType() { return type; }
+
+    /** The dark cube is drawn by a renderer (ShadowRenderer), which blends it softly with its neighbours. */
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ShadowBlockEntity(pos, state); }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
 
     /** How dark it is, 1 (faint) to 15 (almost black). Right-click with the item to change it. */
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 15);
@@ -65,12 +75,6 @@ public class ShadowBlock extends Block {
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         // the outline (and so breaking) only exists while you hold the item, like a light block
         return item != null && ctx.isHoldingItem(item) ? Shapes.block() : Shapes.empty();
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public boolean skipRendering(BlockState state, BlockState adjacent, Direction dir) {
-        return adjacent.is(this); // neighbouring shadow blocks melt into one dark volume
     }
 
     @Override
@@ -121,6 +125,10 @@ public class ShadowBlock extends Block {
         event.register(ForgeRegistries.Keys.BLOCKS, helper -> {
             block = new ShadowBlock(BlockBehaviour.Properties.of().strength(0.0F).sound(SoundType.EMPTY).noOcclusion());
             helper.register(new ResourceLocation(KikoMod.MOD_ID, "shadow_block"), block);
+        });
+        event.register(ForgeRegistries.Keys.BLOCK_ENTITY_TYPES, helper -> {
+            type = net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(ShadowBlockEntity::new, block).build(null);
+            helper.register(new ResourceLocation(KikoMod.MOD_ID, "shadow_block"), type);
         });
         event.register(ForgeRegistries.Keys.ITEMS, helper -> {
             item = new BlockItem(block, new Item.Properties()) {

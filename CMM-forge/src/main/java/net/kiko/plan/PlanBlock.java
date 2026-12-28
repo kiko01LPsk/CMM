@@ -36,7 +36,7 @@ public class PlanBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final DirectionProperty ROT = DirectionProperty.create("rot", Direction.Plane.HORIZONTAL);
 
-    public static final IntegerProperty SPIN = IntegerProperty.create("spin", 0, 3); // extra quarter turns, set by right-clicking
+    public static final IntegerProperty SPIN = IntegerProperty.create("spin", 0, 7); // extra eighth turns (45 degrees each), set by right-clicking
 
     private static final VoxelShape UP = Block.box(0, 0, 0, 16, 1, 16);
     private static final VoxelShape DOWN = Block.box(0, 15, 0, 16, 16, 16);
@@ -98,7 +98,7 @@ public class PlanBlock extends Block implements EntityBlock {
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS; // sneak-click still places another plan
-        if (!level.isClientSide) level.setBlock(pos, state.setValue(SPIN, (state.getValue(SPIN) + 1) % 4), 3);
+        if (!level.isClientSide) level.setBlock(pos, state.setValue(SPIN, (state.getValue(SPIN) + 1) % 8), 3);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
